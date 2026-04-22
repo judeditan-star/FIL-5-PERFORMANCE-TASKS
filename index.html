@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino 5 - Performance Tasks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dturq': '#008B8B',       /* Dark Turquoise */
+                        'dturq-dark': '#006B6B',  /* Darker Turquoise for hover */
+                        'dturq-light': '#E0F2F2', /* Very light turquoise for backgrounds */
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#008B8B 0.5px, transparent 0.5px), radial-gradient(#008B8B 0.5px, #f8fafc 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-attachment: fixed;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pt-card {
+            transition: all 0.3s ease;
+        }
+
+        .pt-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 139, 139, 0.3);
+        }
+
+        /* Custom Scrollbar for the details section */
+        .details-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .details-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        .details-scroll::-webkit-scrollbar-thumb {
+            background: #008B8B; 
+            border-radius: 4px;
+        }
+        .details-scroll::-webkit-scrollbar-thumb:hover {
+            background: #006B6B; 
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col items-center py-10">
+
+    <div class="w-full max-w-5xl px-4">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-12 bg-white p-8 rounded-3xl shadow-lg border-t-8 border-dturq relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-dturq rounded-full opacity-20 blur-xl"></div>
+            <div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-32 h-32 bg-dturq rounded-full opacity-10 blur-xl"></div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-dturq mb-3 relative z-10">
+                <i class="fa-solid fa-book-open-reader mr-3"></i>Filipino 5
+            </h1>
+            <p class="text-lg text-gray-600 font-medium relative z-10">Koleksyon ng mga Performance Task</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-10" role="tablist">
+            <button id="btn-term1" class="tab-btn active px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-md bg-dturq text-white hover:bg-dturq-dark" onclick="switchTab('term1')">
+                <i class="fa-solid fa-flag-checkered mr-2"></i> Termino 1
+            </button>
+            <button id="btn-term2" class="tab-btn px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-md bg-white text-dturq hover:bg-dturq-light border-2 border-transparent hover:border-dturq" onclick="switchTab('term2')">
+                <i class="fa-solid fa-fire mr-2"></i> Termino 2
+            </button>
+            <button id="btn-term3" class="tab-btn px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-md bg-white text-dturq hover:bg-dturq-light border-2 border-transparent hover:border-dturq" onclick="switchTab('term3')">
+                <i class="fa-solid fa-trophy mr-2"></i> Termino 3
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="bg-transparent">
+
+            <!-- TERMINO 1 CONTENT -->
+            <section id="term1" class="tab-content active">
+                <div class="grid grid-cols-1 max-w-4xl mx-auto gap-8">
+                    <!-- PT 1 & 2 Combined -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 1 at 2</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 1</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap: <br><span class="text-dturq text-lg">Pagsulat ng "Character Sketch"</span></h4>
+                            
+                            <div class="bg-dturq-light p-5 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[24rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800 mb-2"><i class="fa-solid fa-bullseye text-dturq mr-2"></i> GRASPS:</h5>
+                                    <ul class="text-gray-700 space-y-3 text-sm leading-relaxed">
+                                        <li><strong>Goal (Layunin):</strong> Makabuo ng isang masining at makabuluhang Character Sketch na nagpapakita ng isang tauhang nagpapamalas ng pagmamalasakit at pagpapahalaga sa kapuwa, sarili, o bansa, gamit ang pangkalahatang kayarian ng tekstong naratibo, maayos na nilalaman, organisasyon ng ideya, tamang gramatika, at mekaniks sa pagsulat.</li>
+                                        <li><strong>Role (Gampanin):</strong> Ikaw ay isang manunulat ng kuwentong Pambata.</li>
+                                        <li><strong>Audience (Manonood/Mambabasa):</strong> Ang iyong Character Sketch ay babasahin ng iba pang tao gaya ng iyong mga guro, kaklase, at mga magulang, pati na rin ng komunidad ng paaralan.</li>
+                                        <li><strong>Situation (Sitwasyon):</strong> Bilang isang manunulat ng Kuwentong Pambata, maghanap ng isang tauhan na iyong hinahangaan dahil sa kanyang pagmamalasakit sa kapuwa o bansa. Ang pipiliin ay maaaring buhay o namayapa na, sikat o hindi kilala. Naipakikita ang panlabas na anyo, pag-uugali o personalidad, pagkilos at desisyon sa kuwento, relasyon sa ibang tauhan at mga aral na matututuhan mula sa kanya. Ang pagsulat ng “Character Sketch” ay dapat malinaw, maayos ang pagkakabuo, at nagpapakita ng pagmamalasakit, pagpapahalaga sa kapuwa, sarili o bansa.</li>
+                                        <li><strong>Product (Produkto):</strong> Pagsulat ng “Character Sketch”.</li>
+                                        <li><strong>Standard (Pamantayan):</strong> Ang pagsulat ng “Character Sketch” ay magtataglay ng tamang pagpili ng mga salita na nagpapakita nang malinaw na pagpapahayag ng saloobin tungkol sa napapanahong paksa at nagtataglay ng mga mekaniks sa pagsulat at pagsasalita gamit ang rubrik sa pagmamarka.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1nFhRAl9oQJv5w-jQhP3LljYseyOLGbhz/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1nFhRAl9oQJv5w-jQhP3LljYseyOLGbhz/preview" width="100%" height="450" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1nFhRAl9oQJv5w-jQhP3LljYseyOLGbhz/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TERMINO 2 CONTENT -->
+            <section id="term2" class="tab-content">
+                <div class="grid grid-cols-1 max-w-4xl mx-auto gap-8">
+                    <!-- PT 1 & 2 Combined -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 1 at 2</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 2</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap: <br><span class="text-dturq text-lg">Balitang Bata, Hatid sa Bansa (Pagsulat at Pag-uulat ng Balita)</span></h4>
+                            
+                            <div class="bg-dturq-light p-5 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[24rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800 mb-2"><i class="fa-solid fa-bullseye text-dturq mr-2"></i> GRASPS:</h5>
+                                    <ul class="text-gray-700 space-y-3 text-sm leading-relaxed">
+                                        <li><strong>Goal:</strong> Layunin ng gawaing ito na makasulat at makapag-ulat ng isang napapanahong balita tungkol sa isang pangyayari o isyu sa iyong barangay, rehiyon, o bansa. Dapat mong maipakita ang wastong paggamit ng gramatika, tamang pormat ng balita (ulo ng balita, pamatnubay at katawan), at angkop na paggamit ng pangngalan at panghalip. Bukod dito, iuulat mo rin ito sa pamamagitan ng isang bidyo na malinaw, kawili-wili, at kapani-paniwala upang maipakita ang iyong husay sa pagsasalita at paghahatid ng impormasyon.</li>
+                                        <li><strong>Role:</strong> Ikaw ay gaganap bilang isang batang mamamahayag — manunulat at tagapag-ulat ng balita. Tungkulin mong magsaliksik, magsulat, at maghatid ng tumpak at makabuluhang impormasyon sa iyong mga tagapakinig.</li>
+                                        <li><strong>Audience:</strong> Ang iyong balita at bidyo ay ihaharap sa iyong guro, mga kamag-aral, at komunidad na nagnanais maging mulat sa mga kaganapan sa paligid.</li>
+                                        <li><strong>Situation:</strong> Bilang kalahok sa proyektong Balitang Bata, Hatid sa Bansa, ikaw ay lalahok sa gawaing naglalayong linangin ang iyong kasanayan sa pagsulat at pagsasalita. Pipili ka ng isang napapanahong pangyayari o isyu na may kaugnayan sa kasalukuyang sitwasyon ng bansa o komunidad... Isusulat mo muna ito bilang maikling balita gamit ang tamang pormat, pagkatapos ay iuulat mo ito sa bidyo na parang tunay na reporter na naghahatid ng makabuluhang impormasyon sa publiko.</li>
+                                        <li><strong>Product:</strong> <br>
+                                            <span class="ml-4 block mt-1"><strong>PT1 (Pagsulat ng Balita):</strong> Sumulat ng isang maikling balita. Siguraduhing taglay nito ang Ulo ng balita, Pamatnubay, at Katawan. Gumamit ng wastong gramatika at bantas.</span>
+                                            <span class="ml-4 block mt-1"><strong>PT2 (Newscasting):</strong> Iuulat mo ang iyong isinulat na balita sa pamamagitan ng isang bidyo na may malinaw na pagbigkas, tamang tono, at wastong kilos.</span>
+                                        </li>
+                                        <li><strong>Standard:</strong> Inaasahan kang makasusulat at makapag-uulat ng isang napapanahong balita na sumusunod sa tamang pormat, katumpakan ng impormasyon, at wastong paggamit ng wika. Maipapakita ang kasanayan sa malinaw na pagsasalita, angkop na tono, at maayos na galaw.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1mbOzwoSPf_PTS6VM8jiehC3ZKtykKAf2/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1mbOzwoSPf_PTS6VM8jiehC3ZKtykKAf2/preview" width="100%" height="450" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1mbOzwoSPf_PTS6VM8jiehC3ZKtykKAf2/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TERMINO 3 CONTENT -->
+            <section id="term3" class="tab-content">
+                <div class="grid grid-cols-1 max-w-4xl mx-auto gap-8">
+                    <!-- PT 1 & 2 Combined -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 1 at 2</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 3</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap: <br><span class="text-dturq text-lg">Pagsulat at Pagbigkas ng Tula</span></h4>
+                            
+                            <div class="bg-dturq-light p-5 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[24rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800 mb-2"><i class="fa-solid fa-bullseye text-dturq mr-2"></i> GRASPS:</h5>
+                                    <ul class="text-gray-700 space-y-3 text-sm leading-relaxed">
+                                        <li><strong>Goal:</strong> Makalikha ng mga tula (Tanaga, Diyamante, at Haiku) na naglalarawan ng yaman ng tradisyong Pilipino at mga banal na ugnayan. Sa pamamagitan ng pag-alala sa mga dakilang halimbawa ng pag-ibig at pagsasakripisyo, ipakikita ng mga mag-aaral ang pagkakaisa, pananagutan, at dignidad na nakapaloob sa ating mga lokal na kapistahan at pananampalataya.</li>
+                                        <li><strong>Role:</strong> Ikaw ay isang makatang kabataang Pilipino at tagapagpahayag ng kultura at pananampalataya na inatasang lumikha ng mga tula na magpapakita ng mensahe ng buhay ng mga santo sa konteksto ng mga pista at tradisyong Pilipino.</li>
+                                        <li><strong>Audience:</strong> Ang iyong tula ay babasahin ng iba pang tao gaya ng iyong mga guro, kaklase, at mga magulang, pati na rin ng komunidad ng paaralan.</li>
+                                        <li><strong>Situation:</strong> Ang ating paaralan ay magdaraos ng isang Kapistahan ng Pamana at Pananampalataya na naglalayong ipagdiwang ang ugnayan ng ating kultura. Bilang kinatawan ng Sining Pampanitikan, ikaw ay naatasang maging tinig ng pagdiriwang sa pamamagitan ng paglikha ng mga tula. Inaasahan kang makabuo ng tatlong (3) natatanging tula (Tanaga, Diyamante, at Haiku).</li>
+                                        <li><strong>Product:</strong> Makagagawa ang mag-aaral ng tatlong (3) tula na may temang pananampalataya, kultura, at pagkakaisa sa gitna ng pagkakaiba:
+                                            <ul class="ml-6 mt-1 list-disc space-y-1">
+                                                <li><strong>Tanaga</strong> – Tema: Pananampalataya, Inspirasyon, Paniniwala</li>
+                                                <li><strong>Tulang Diyamante</strong> – Tema: Paglilingkod, Paggalang, Dignidad ng Tao, at Pagkakaisa sa Komunidad</li>
+                                                <li><strong>Haiku</strong> – Tema: Kultura, Pagdiriwang ng Pista sa Komunidad</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Standard:</strong> Ang bubuoing mga tula ay magtataglay ng tamang pagpili ng mga salita na nagpapakita nang malinaw na pagpapahayag ng damdamin tungkol sa paksa at nagtataglay ng mga mekaniks sa pagsulat at pagsasalita gamit ang rubrik sa pagmamarka.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1VEadunOU5rs0CQOkE-BTIJUXVCpVuZHs/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1VEadunOU5rs0CQOkE-BTIJUXVCpVuZHs/preview" width="100%" height="450" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1VEadunOU5rs0CQOkE-BTIJUXVCpVuZHs/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="mt-12 text-center text-dturq font-medium text-sm">
+            &copy; 2026 Filipino 5 Performance Tasks.
+        </footer>
+    </div>
+
+    <!-- JavaScript for Tab Functionality -->
+    <script>
+        function switchTab(tabId) {
+            // 1. Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // 2. Remove active styles from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-dturq', 'text-white', 'active');
+                btn.classList.add('bg-white', 'text-dturq', 'border-transparent');
+            });
+
+            // 3. Show the selected tab content
+            document.getElementById(tabId).classList.add('active');
+
+            // 4. Add active styles to the clicked button
+            const clickedBtn = document.getElementById('btn-' + tabId);
+            clickedBtn.classList.remove('bg-white', 'text-dturq', 'border-transparent');
+            clickedBtn.classList.add('bg-dturq', 'text-white', 'active');
+        }
+    </script>
+</body>
+</html>
